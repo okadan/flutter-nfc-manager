@@ -1,3 +1,8 @@
+## Unreleased
+
+* Fix Android crash (`SecurityException: ... is out of date`, or a `RuntimeException` while enumerating a `TagTechnology` such as `MifareClassic`) when a tag leaves the NFC field before `onTagDiscovered` finishes translating it into a `TagPigeon`. The discovery is now dropped instead of crashing the host app; reader mode keeps polling for the next tag.
+* Fix Android ANRs on devices whose NFC service answers slowly: `enableReaderMode`/`disableReaderMode` now run on a background thread, in call order, and are skipped when they would change nothing. Reader mode is re-applied when the activity is recreated, and the `isEnabled` getters use a background task queue.
+
 ## 4.3.0
 
 * **Breaking:** Rename `NfcReaderErrorCodeIos.readerSessionInvalidationErrorFirstNDEFTagRead` to `readerSessionInvalidationErrorFirstNdefTagRead`.
